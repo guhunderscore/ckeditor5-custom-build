@@ -1,0 +1,41 @@
+/* ckeditor.css */
+/* @import "~@ckeditor/ckeditor5-build-classic/theme/ckeditor.css"; */
+/* @import '@ckeditor/ckeditor5-editor-classic/theme/classiceditor.css'; */
+@import '@ckeditor/ckeditor5-theme-lark/theme/index.css';
+/* atau plugin-plugin spesifik lainnya */
+
+/* File: src/ckeditor.css */
+/* Reset positioning context */
+.ck.ck-editor {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Dropdown panel styling */
+.ck.ck-dropdown__panel {
+    z-index: 10010;
+    position: absolute;
+    transform: none !important; /* Override transform jika ada */
+    top: 100% !important;
+    left: 0 !important;
+}
+
+/* Balloon panel (untuk toolbar floating) */
+.ck.ck-balloon-panel {
+    z-index: 10020 !important;
+}
+
+/* Content styles */
+.ck.ck-content {
+    min-height: 300px;
+    padding: 1em;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Fix for dropdown in modal/dialog */
+.ck.ck-dropdown__panel[style*="transform"] {
+    transform: none !important;
+    top: var(--ck-dropdown-panel-vertical-offset, 100%) !important;
+    left: 0 !important;
+}
