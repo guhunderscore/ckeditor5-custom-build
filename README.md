@@ -83,32 +83,32 @@ After building the project, you can include the generated files in your applicat
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>My Application</title>
-    <!-- The CSS bundle is injected automatically by the dev server,
-         but for production you might link it manually if needed. -->
+  <meta charset="UTF-8">
+  <title>My Application</title>
+  <!-- The CSS bundle is injected automatically by the dev server,
+    but for production you might link it manually if needed. -->
 </head>
 <body>
 
-    <textarea name="content" id="editor">
-        <p>This is the initial content of the editor.</p>
-    </textarea>
+  <textarea name="content" id="editor">
+    <p>This is the initial content of the editor.</p>
+  </textarea>
 
-    <!-- The script that contains the CKEditor build -->
-    <script src="build/ckeditor.bundle.js"></script>
+  <!-- The script that contains the CKEditor build -->
+  <script src="build/ckeditor.bundle.js"></script>
 
-    <script>
-        // The CustomEditor is available globally
-        CustomEditor
-            .create(document.querySelector('#editor'))
-            .then(editor => {
-                console.log('Editor is ready to use!', editor);
-                window.editor = editor; // For debugging
-            })
-            .catch(error => {
-                console.error('Error during editor initialization.', error);
-            });
-    </script>
+  <script>
+    // The CustomEditor is available globally
+    CustomEditor
+      .create(document.querySelector('#editor'))
+      .then(editor => {
+          console.log('Editor is ready to use!', editor);
+          window.editor = editor; // For debugging
+      })
+      .catch(error => {
+          console.error('Error during editor initialization.', error);
+      });
+  </script>
 
 </body>
 </html>
@@ -130,85 +130,3 @@ You can customize the editor by modifying the following files:
 After making any changes, restart the dev server or run `npm run build` to see them take effect.
 
 ---
-
-## Versi Bahasa Indonesia
-
-### Daftar Isi
-1.  [Tentang Build Ini](#tentang-build-ini-1)
-2.  [Fitur](#fitur-1)
-3.  [Prasyarat](#prasyarat-1)
-4.  [Instalasi](#instalasi-1)
-5.  [Mode Development](#mode-development-1)
-6.  [Build untuk Produksi](#build-untuk-produksi-1)
-7.  [Penggunaan](#penggunaan-1)
-8.  [Kustomisasi](#kustomisasi-1)
-
-### Tentang Build Ini
-
-Ini adalah build kustom dari CKEditor 5 yang telah disusun untuk integrasi yang mudah ke dalam proyek web. Build ini mencakup serangkaian plugin resmi yang dipilih, toolbar yang telah ditentukan sebelumnya, dan sebuah plugin kustom (`ImageSourceAttribute`).
-
-Proyek ini dikonfigurasi dengan Webpack untuk server pengembangan lokal dengan *hot-reloading* dan untuk membuat build produksi yang teroptimasi.
-
-### Fitur
-
-Build ini mencakup plugin-plugin CKEditor 5 berikut:
-
-*   **Inti**: `Essentials`, `Paragraph`
-*   **Gaya Dasar**: `Bold`, `Italic`, `Underline`, `Strikethrough`
-*   **Font**: `FontFamily`, `FontSize`
-*   **Struktur**: `Heading`, `Indent`, `IndentBlock`
-*   **Media**: `AutoImage`, `ImageBlock`, `ImageInline`, `ImageInsert`, `ImageInsertViaUrl`, `ImageResize`, `ImageStyle`, `ImageToolbar`, `ImageUpload`
-*   **Tautan**: `Link`, `LinkImage`
-*   **Tabel**: `Table`, `TableToolbar`
-*   **Daftar**: `ListProperties`
-*   **Utilitas**: `SourceEditing`, `SimpleUploadAdapter`
-*   **Plugin Kustom**: `ImageSourceAttribute` - Plugin kustom untuk menangani atribut `source` pada gambar.
-
-### Prasyarat
-
-*   [Node.js](https://nodejs.org/) (disarankan v16.x atau lebih tinggi)
-*   [npm](https://www.npmjs.com/) (biasanya sudah terinstal bersama Node.js)
-
-### Instalasi
-
-1.  Clone repositori ini:
-    ```bash
-    git clone <url-repositori-anda>
-    cd <direktori-repositori>
-    ```
-
-2.  Instal dependensi:
-    ```bash
-    npm install
-    ```
-
-### Mode Development
-
-Untuk menjalankan editor di lingkungan pengembangan lokal, gunakan perintah berikut. Ini akan memulai server pengembangan webpack dengan *hot-reloading*.
-
-```bash
-npm run dev
-```
-
-Ini akan membuka tab baru di browser Anda (biasanya di `http://localhost:9000`) di mana Anda dapat melihat editornya. Perubahan pada file sumber di direktori `src/` akan secara otomatis memuat ulang browser.
-
-### Build untuk Produksi
-
-Untuk melakukan build dan bundel editor untuk produksi, jalankan perintah berikut:
-
-```bash
-npm run build
-```
-
-Perintah ini akan menghasilkan file JavaScript dan CSS yang teroptimasi dan diminifikasi di direktori `build/`. File-file inilah yang akan Anda deploy bersama aplikasi Anda.
-
-### Penggunaan
-
-Setelah melakukan build proyek, Anda dapat menyertakan file yang dihasilkan di file HTML aplikasi Anda seperti ini:
-
-```html
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Aplikasi Saya</title>
