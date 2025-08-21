@@ -35,6 +35,7 @@ import { Indent, IndentBlock } from '@ckeditor/ckeditor5-indent';
 
 // custome Plugin
 import ImageSourceAttribute from '../plugins/ImageSourceAttribute'; 
+import '../css/ckeditor.css';
 
 export default class CustomEditor extends ClassicEditor {}
 
