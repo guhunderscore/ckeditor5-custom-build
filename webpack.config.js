@@ -28,6 +28,13 @@ module.exports = async (env, argv) => {
           themeImporter: {
             themePath: require.resolve('@ckeditor/ckeditor5-theme-lark')
           },
+          plugins: [
+            require('postcss-import'),
+            require('postcss-mixins'),
+            require('postcss-nesting'),
+            require('postcss-custom-properties')({ preserve: false }),
+            require('autoprefixer')
+          ],
           minify: isProduction
         })
       }
@@ -82,12 +89,14 @@ module.exports = async (env, argv) => {
           }
         },
         {
-          test: /ckeditor5-[^/\\]+[/\\]theme[/\\]styles[/\\].+\.css$/,
+          // test: /ckeditor5-[^/\\]+[/\\]theme[/\\]styles[/\\].+\.css$/,
+          test: /ckeditor5-[^/\\]+[/\\]theme[/\\].+\.css$/,
           use: ckeditorCssLoaders
         },
         {
           test: /\.css$/,
-          exclude: /ckeditor5-[^/\\]+[/\\]theme[/\\]styles[/\\].+\.css$/,
+          // exclude: /ckeditor5-[^/\\]+[/\\]theme[/\\]styles[/\\].+\.css$/,
+          exclude: /ckeditor5-[^/\\]+[/\\]theme[/\\].+\.css$/,
           use: generalCssLoaders
         },
         {
